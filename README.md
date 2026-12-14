@@ -334,3 +334,79 @@ If an error occurs, help debug it before moving forward.
 Do not skip testing.
 
 Start with Phase 1: Environment Verification.
+
+## 12. Current Implementation Guide
+
+The POC is implemented in this workspace with the following structure:
+
+```text
+Analyzer/
+|-- agents/
+|   |-- git_investigator.py
+|   |-- investigator.py
+|   |-- log_analyzer.py
+|   |-- report_generator.py
+|-- data/
+|   |-- sample_logs.txt
+|-- reports/
+|-- services/
+|   |-- git_service.py
+|   |-- log_service.py
+|-- tests/
+|-- app.py
+|-- graph.py
+|-- requirements.txt
+|-- REQUIREMENTS.md
+|-- .gitignore
+```
+
+### Setup
+
+Use Python 3.11 or later. From PowerShell in the project directory:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Install Ollama separately and make the required local model available:
+
+```powershell
+ollama pull qwen2.5:3b
+```
+
+If the Ollama executable is not on `PATH`, start or verify Ollama using its installed Windows path. The Python application connects to the default local Ollama endpoint.
+
+### Run the dashboard
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open `http://localhost:8501`, upload `data/sample_logs.txt`, optionally provide a local Git repository path, and select **Investigate incident**.
+
+### Run tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The tests cover deterministic log parsing and counts, malformed input, structured investigator output, Ollama failure fallback, safe Git inspection, missing repositories, graph state flow, and report completeness.
+
+### Architecture
+
+The workflow in `graph.py` uses a typed shared state and executes these nodes sequentially:
+
+1. `log_analyzer`: deterministic TXT/JSON parsing and counting.
+2. `incident_investigator`: evidence-constrained Ollama analysis.
+3. `git_investigation`: fixed, read-only Git CLI inspection.
+4. `report_generator`: deterministic Markdown report creation.
+
+The Streamlit app is a presentation layer over this graph. It does not execute arbitrary model-generated commands, and it keeps deterministic statistics separate from model-generated hypotheses.
+
+### Limitations
+
+- The initial parser supports the documented text format and common JSON records; application-specific formats may require an adapter.
+- The local model can be unavailable or return invalid output. In that case, deterministic findings remain available and no unsupported hypotheses are added.
+- Git correlations are timing-based hypotheses, not proof of causation.
+- The POC does not persist incident history or perform remediation actions.
