@@ -20,13 +20,38 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp { background: #f5f7f9; }
+    .stApp { background: #f5f7f9; color: #17212b; }
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .stApp p, .stApp span, .stApp label,
+    .stApp [data-testid="stMarkdownContainer"] *,
+    .stApp [data-testid="stMetricLabel"],
+    .stApp [data-testid="stMetricValue"],
+    .stApp [data-testid="stExpander"] *,
+    .stApp [data-testid="stAlert"] *,
+    .stApp [data-testid="stTable"] * { color: #17212b !important; }
+    .stApp [data-testid="stMetricLabel"], .stApp .section-label { color: #52616b !important; }
     [data-testid="stSidebar"] { background: #17212b; }
-    [data-testid="stSidebar"] * { color: #eef4f7; }
+    [data-testid="stSidebar"] * { color: #eef4f7 !important; }
+    .stApp [data-testid="stSidebar"] * { color: #eef4f7 !important; }
+    .stApp [data-testid="stAlert"] * { color: #eef4f7 !important; }
     .hero { padding: 1.5rem 0 1rem; border-bottom: 1px solid #dce3e8; margin-bottom: 1.25rem; }
     .hero h1 { color: #17212b; margin-bottom: .25rem; }
     .hero p { color: #52616b; margin: 0; }
     .section-label { color: #52616b; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    [data-testid="stCode"] pre,
+    [data-testid="stCode"] code { color: #17212b !important; background: #e8eef2 !important; }
+        .stApp [data-testid*="stDataFrame"] button,
+        .stApp [data-testid*="stDataEditor"] button,
+        .stApp [aria-label="Show/hide columns"] {
+            color: #17212b !important;
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .stApp [data-testid*="stDataFrame"] button:hover,
+        .stApp [data-testid*="stDataEditor"] button:hover,
+        .stApp [aria-label="Show/hide columns"]:hover { background: #e8eef2 !important; }
+        .stApp [data-testid*="stDataFrame"] svg,
+        .stApp [data-testid*="stDataEditor"] svg { color: #17212b !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -173,7 +198,7 @@ def _render_results(result: dict[str, Any]) -> None:
             type="primary",
         )
         with st.expander("Preview report"):
-            st.markdown(report)
+            st.code(report, language="markdown")
 
 
 result = st.session_state.get("investigation_result")
