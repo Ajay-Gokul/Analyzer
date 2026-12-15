@@ -1,0 +1,72 @@
+[
+  {
+    "timestamp": "2026-12-14 10:30:01",
+    "level": "INFO",
+    "message": "Payment service started",
+    "service": "payment-service",
+    "endpoint": "/health"
+  },
+  {
+    "timestamp": "2026-12-14 10:30:05",
+    "level": "INFO",
+    "message": "Database connection established",
+    "service": "payment-service",
+    "endpoint": "/health"
+  },
+  {
+    "timestamp": "2026-12-14 10:31:10",
+    "level": "ERROR",
+    "message": "Payment API failed: Connection timeout",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:31:15",
+    "level": "ERROR",
+    "message": "Payment API failed: Connection timeout",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:31:20",
+    "level": "ERROR",
+    "message": "Payment API failed: Connection timeout",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:32:01",
+    "level": "WARN",
+    "message": "Database connection pool utilization: 90%",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:32:10",
+    "level": "ERROR",
+    "message": "Payment API failed: Connection timeout",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:32:15",
+    "level": "ERROR",
+    "message": "Payment API failed: Connection timeout",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:33:00",
+    "level": "WARN",
+    "message": "Database connection pool utilization: 95%",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  },
+  {
+    "timestamp": "2026-12-14 10:33:10",
+    "level": "ERROR",
+    "message": "Database connection acquisition failed",
+    "service": "payment-service",
+    "endpoint": "/payments"
+  }
+]
